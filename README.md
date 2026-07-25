@@ -16,13 +16,14 @@ aus **BSI TR-03183-2**. `sbom-guard` erzeugt keine neuen SBOMs, sondern
 ## Status
 
 v0.1 (Alpha). Aktuell implementiert: `sbom-guard check` für **CycloneDX**-JSON
-mit drei Regeln aus TR-03183-2:
+mit vier Regeln aus TR-03183-2:
 
-| Regel-ID       | Anforderung                                    |
-|----------------|------------------------------------------------|
-| `TR-HASH-512`  | SHA-512-Hash der Komponente vorhanden          |
-| `TR-LIC-SPDX`  | Lizenz als SPDX-Identifier statt Freitext      |
-| `TR-FILENAME`  | Dateiname des Deployment-Artefakts vorhanden   |
+| Regel-ID          | Anforderung                                         |
+|-------------------|-----------------------------------------------------|
+| `TR-SPEC-VERSION` | Formatversion aktuell (CycloneDX ≥ 1.6 / SPDX ≥ 3.0.1) |
+| `TR-HASH-512`     | SHA-512-Hash der Komponente vorhanden               |
+| `TR-LIC-SPDX`     | Lizenz als SPDX-Identifier statt Freitext           |
+| `TR-FILENAME`     | Dateiname des Deployment-Artefakts vorhanden        |
 
 Die Befehle `enrich`, `gen` und `archive` sind Teil des Scopes, aber noch
 nicht implementiert.
@@ -52,7 +53,7 @@ bei Eingabe-/Formatfehlern.
 
 ```
 $ sbom-guard check tests/fixtures/broken.cdx.json
-NICHT BESTANDEN  (13 Fehler, 0 Warnung(en))
+NICHT BESTANDEN  (14 Fehler, 0 Warnung(en))
 ```
 
 ## Entwicklung

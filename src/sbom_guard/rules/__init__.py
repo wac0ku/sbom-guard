@@ -7,8 +7,14 @@ importieren, dann sind sie automatisch aktiv.
 
 from __future__ import annotations
 
-# Registrierung durch Import (Reihenfolge = Report-Reihenfolge).
-from sbom_guard.rules import r_filename, r_hash, r_license  # noqa: E402,F401
+# Registrierung durch Import: jedes Modul registriert seine Regel per
+# @register-Dekorator. Neue Regeln hier importieren, dann sind sie aktiv.
+from sbom_guard.rules import (  # noqa: E402,F401
+    r_filename,
+    r_hash,
+    r_license,
+    r_spec_version,
+)
 from sbom_guard.rules.base import (
     ComponentRule,
     Finding,

@@ -55,10 +55,11 @@ src/sbom_guard/
   model.py        # format-neutrales internes Modell (pydantic)
   formats/        # cyclonedx16.py (-> spdx301.py) -> internes Modell
   rules/          # eine Datei je TR-03183-2-Regel, Registry-Pattern
-    base.py       # Rule/ComponentRule ABC: id, section, severity, applies_to, check()
-    r_hash.py     # SHA-512 vorhanden          (TR-HASH-512)
-    r_license.py  # SPDX-Identifier statt Freitext (TR-LIC-SPDX)
-    r_filename.py # Filename des Artefakts      (TR-FILENAME)
+    base.py           # Rule/ComponentRule ABC: id, section, severity, applies_to, check()
+    r_spec_version.py # Formatversion CycloneDX >= 1.6 / SPDX >= 3.0.1 (TR-SPEC-VERSION)
+    r_hash.py         # SHA-512 vorhanden          (TR-HASH-512)
+    r_license.py      # SPDX-Identifier statt Freitext (TR-LIC-SPDX)
+    r_filename.py     # Filename des Artefakts      (TR-FILENAME)
   checker.py      # führt Regeln der Spec-Version aus -> CheckResult
   report/         # text.py (rich), json_report.py
   enrich/         # (geplant) Ergänzungslogik mit Audit-Trail
@@ -93,7 +94,7 @@ of Record): Historie, Alerting, Nachweis-Aufbewahrung, Team-Zugang. **Nicht**
 ## Aktueller Stand
 
 Umgesetzt (erste Aufgabe): Repo-Skelett (uv, ruff, pytest, GitHub Actions),
-internes Modell + CycloneDX-Parser, die drei Regeln oben, `sbom-guard check`
+internes Modell + CycloneDX-Parser, die vier Regeln oben, `sbom-guard check`
 mit Exit-Code und Text-/JSON-Report, Fixtures (konform/defekt).
 
 `enrich`/`gen`/`archive` und SARIF sind als CLI-Stubs vorhanden (Exit-Code 2)

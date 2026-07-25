@@ -26,8 +26,9 @@ def test_check_json_format(broken_path):
     assert result.exit_code == 1
     payload = json.loads(result.stdout)
     assert payload["passed"] is False
-    assert payload["summary"]["errors"] >= 3
+    assert payload["summary"]["errors"] >= 4
     assert {f["ruleId"] for f in payload["findings"]} == {
+        "TR-SPEC-VERSION",
         "TR-HASH-512",
         "TR-LIC-SPDX",
         "TR-FILENAME",
