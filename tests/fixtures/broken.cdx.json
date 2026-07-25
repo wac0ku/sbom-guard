@@ -1,0 +1,138 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:9f8b7c6d-0000-4a11-9c22-broken00000001",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-25T10:00:00Z",
+    "tools": [
+      {
+        "vendor": "example",
+        "name": "syft",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/my-python-service@1.4.0",
+      "name": "my-python-service",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/my-python-service@1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-1",
+          "content": "c255a5d7db7a9368476e76f048977260d604ef67"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.32.3",
+      "name": "requests",
+      "version": "2.32.3",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "141615f1293c72aa2718a7be0ddaaeef2355c6f0b5e149cc32c8ba74b8a9e6e2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.2.2",
+      "name": "urllib3",
+      "version": "2.2.2",
+      "purl": "pkg:pypi/urllib3@2.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58912c304b5a017ba4dd10567fad8afe70e00cb00678ba3faf16118a854eb6a7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2024.7.4",
+      "name": "certifi",
+      "version": "2024.7.4",
+      "purl": "pkg:pypi/certifi@2024.7.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e658b4fe28ef883084df833a39f1e81fbf6fd003df3a9b503eca6be632e94b2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0 License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.3.2",
+      "name": "charset-normalizer",
+      "version": "3.3.2",
+      "purl": "pkg:pypi/charset-normalizer@3.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1c615f1240469c6bb02c1fcb9e049a811acd59df977080125e0097a3ba7a402"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.7",
+      "name": "idna",
+      "version": "3.7",
+      "purl": "pkg:pypi/idna@3.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4c9617a572347159b6f71967465bb9c3161ea58590cbbc1fbc3d8abc309803f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause License"
+          }
+        }
+      ]
+    }
+  ]
+}

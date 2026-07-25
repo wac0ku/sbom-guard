@@ -1,0 +1,154 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9f8b7c6d-0000-4a11-9c22-conformant0001",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-25T10:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cyclonedx-py",
+          "version": "5.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/my-python-service@1.4.0",
+      "name": "my-python-service",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/my-python-service@1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "e1c650004b95d6e08ce2630ace4e77a51972aa025f0f0c085365e07e828208a4815ba6b258f1de2f6573a1cbd06b0ad9c0ea807eb93ed75460ffb746704d6925"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "bsi:filename",
+          "value": "my-python-service-1.4.0.tar.gz"
+        },
+        {
+          "name": "bsi:executable",
+          "value": "false"
+        },
+        {
+          "name": "bsi:archive",
+          "value": "true"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.32.3",
+      "name": "requests",
+      "version": "2.32.3",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "14970e784af8d854f22d37dd9e843ac05554d990aa058ab1d1513a09e818df3073ef11811833d62944243180cc492241b6f2bef169166e07a6a36879d493bbb3"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.2.2",
+      "name": "urllib3",
+      "version": "2.2.2",
+      "purl": "pkg:pypi/urllib3@2.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "887e32f415c8ded97181ae0121445c3d11d1743261554981c5da3e174de1f6d91568fb2be78dae3d712ea5f6ee236c82c54da18a57f4c68ada3128575aa2f3a0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2024.7.4",
+      "name": "certifi",
+      "version": "2024.7.4",
+      "purl": "pkg:pypi/certifi@2024.7.4",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "8e00a8bae26cb108d9e51fcc3bc0b60a9655faa08ef372e0d17b8dba35a23c8eaafd703f7b33cdfadeb64f89d4566faa10ea2f84bf90caf13f4117334e1b63d7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.3.2",
+      "name": "charset-normalizer",
+      "version": "3.3.2",
+      "purl": "pkg:pypi/charset-normalizer@3.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9aaa1716ccd496f6867bf598c2624036884e5e164873ee67d52d662b47f48f32cc228593ede08338dc1118771b4dbabf0f4c1e767fac905ed4f422262b50e314"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.7",
+      "name": "idna",
+      "version": "3.7",
+      "purl": "pkg:pypi/idna@3.7",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7f58a4649258e6cfed432997abb75bbbc7181e8ebdd478c1ce8a2610f74133abce824b42435beb4f4affcc7cb96fe2cac80da90191c8ffaab4fd0a6c4d9c4379"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+[project]
+name = "sbom-guard"
+version = "0.1.0"
+description = "Validiert, reichert an und archiviert SBOMs gegen die Feldanforderungen aus BSI TR-03183-2 v2.1.0."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "sbom-guard contributors" }]
+keywords = ["sbom", "cyclonedx", "spdx", "bsi", "tr-03183", "cra", "supply-chain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "pydantic>=2.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/wac0ku/sbom-guard"
+Repository = "https://github.com/wac0ku/sbom-guard"
+
+[project.scripts]
+sbom-guard = "sbom_guard.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sbom_guard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# typer nutzt bewusst Funktionsaufrufe (Argument/Option) in Default-Werten.
+"src/sbom_guard/cli.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
