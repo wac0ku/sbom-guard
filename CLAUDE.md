@@ -93,9 +93,18 @@ of Record): Historie, Alerting, Nachweis-Aufbewahrung, Team-Zugang. **Nicht**
 
 ## Aktueller Stand
 
-Umgesetzt (erste Aufgabe): Repo-Skelett (uv, ruff, pytest, GitHub Actions),
-internes Modell + CycloneDX-Parser, die vier Regeln oben, `sbom-guard check`
-mit Exit-Code und Text-/JSON-Report, Fixtures (konform/defekt).
+Umgesetzt (v0.1 + v0.2 Phase 0): Repo-Skelett (uv, ruff, pytest, GitHub
+Actions), internes Modell + CycloneDX-Parser, die vier Regeln oben,
+`sbom-guard check` mit Exit-Code und Text-/JSON-Report, Fixtures (konform/defekt).
+
+**Phase 0 (v0.2) abgeschlossen:** Regeln gegen die Primärquelle (BSI
+TR-03183-2 v2.1.0, PDF) verifiziert. `docs/tr-03183-2-mapping.md` ist die
+**Single Source of Truth** für die Abdeckung. Korrekturen ggü. v0.1:
+- `TR-FILENAME` gilt jetzt je Komponente (§5.2.2), nicht nur primär.
+- `TR-HASH-512` prüft `externalReferences[type="distribution"].hashes` (§8.2),
+  nicht die komponenten-eigenen `hashes`.
+- Alle vier `section`-Referenzen auf die korrekten Abschnitte gesetzt (§4/§5.2.2/§6.1).
+- Ehrliche Abdeckung: **3 von 12 Required-Datenfeldern** + Formatversion (§4).
 
 `enrich`/`gen`/`archive` und SARIF sind als CLI-Stubs vorhanden (Exit-Code 2)
 und noch nicht implementiert. **Erst grün, dann weitere Regeln.**

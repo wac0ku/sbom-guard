@@ -1,11 +1,12 @@
-"""Regel: Dateiname des Deployment-Artefakts vorhanden.
+"""Regel: Dateiname der Komponente vorhanden.
 
-BSI TR-03183-2 verlangt fuer das Deployment-Artefakt die Angabe des
-Dateinamens (``Filename``). Er wird in CycloneDX ueber die
-BSI-Property-Taxonomie als Property transportiert (siehe Parser).
+BSI TR-03183-2 v2.1.0 fuehrt "Filename of the component" als Required-Datenfeld
+fuer **jede** Komponente (§5.2.2, Table 3) -- nicht nur fuer das primaere
+Artefakt. In CycloneDX wird der Dateiname ueber die BSI-Property-Taxonomie als
+``bsi:component:filename`` transportiert (§8.2, Table 9).
 
-Die Regel greift nur fuer das primaere Artefakt (``metadata.component``),
-nicht fuer transitive Dependencies.
+Hinweis: Rein logische Komponenten (§3.2.2) besitzen ggf. keinen Dateinamen;
+diese Unterscheidung ist noch nicht implementiert (bekannte Limitierung).
 """
 
 from __future__ import annotations
@@ -22,13 +23,13 @@ from sbom_guard.rules.base import (
 @register
 class FilenameRule(ComponentRule):
     id = "TR-FILENAME"
-    section = "TR-03183-2 v2.1.0, 5.2.1 (Filename)"
-    title = "Dateiname des Deployment-Artefakts vorhanden"
+    section = "TR-03183-2 v2.1.0, §5.2.2 (Filename of the component)"
+    title = "Dateiname der Komponente vorhanden"
     severity = Severity.ERROR
     spec_versions = frozenset({"2.1.0"})
 
     include_primary = True
-    include_components = False
+    include_components = True
 
     def check_component(self, component: Component, path: str) -> list[Finding]:
         if component.filename:
@@ -39,11 +40,11 @@ class FilenameRule(ComponentRule):
                 section=self.section,
                 severity=self.severity,
                 message=(
-                    f"Das primaere Artefakt '{component.name}' hat keinen "
-                    "Dateinamen (Filename). TR-03183-2 verlangt ihn fuer das "
-                    "Deployment-Artefakt."
+                    f"Komponente '{component.name}' hat keinen Dateinamen. "
+                    "TR-03183-2 verlangt ihn je Komponente als Property "
+                    "bsi:component:filename."
                 ),
-                path=f"{path}.filename",
+                path=f'{path}.properties[name="bsi:component:filename"]',
                 component=component.name or None,
             )
         ]

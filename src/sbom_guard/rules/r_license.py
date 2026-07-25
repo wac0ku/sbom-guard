@@ -22,7 +22,7 @@ from sbom_guard.rules.base import (
 @register
 class SpdxLicenseIdRule(ComponentRule):
     id = "TR-LIC-SPDX"
-    section = "TR-03183-2 v2.1.0, 5.2.1 (Lizenz)"
+    section = "TR-03183-2 v2.1.0, §5.2.2 (Distribution licences) / §6.1"
     title = "Lizenz als SPDX-Identifier angegeben"
     severity = Severity.ERROR
     spec_versions = frozenset({"2.1.0"})

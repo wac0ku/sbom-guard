@@ -32,8 +32,19 @@ class License(BaseModel):
         return bool(self.spdx_id)
 
 
+def _norm_alg(alg: str) -> str:
+    return alg.replace("-", "").upper()
+
+
 class Component(BaseModel):
-    """Eine Komponente (Dependency oder das primaere Produkt-Artefakt)."""
+    """Eine Komponente (Dependency oder das primaere Produkt-Artefakt).
+
+    ``hashes`` sind die komponenten-eigenen Hashes. ``distribution_hashes``
+    sind die Hashes des *auslieferbaren* Artefakts, die TR-03183-2 in
+    CycloneDX unter ``externalReferences[type="distribution"].hashes``
+    verortet (siehe §8.2, Table 9). Nur letztere erfuellen die Anforderung
+    „Hash value of the deployable component".
+    """
 
     bom_ref: str | None = None
     type: str | None = None
@@ -42,13 +53,23 @@ class Component(BaseModel):
     purl: str | None = None
     filename: str | None = None
     hashes: list[Hash] = Field(default_factory=list)
+    distribution_hashes: list[Hash] = Field(default_factory=list)
     licenses: list[License] = Field(default_factory=list)
     properties: dict[str, str] = Field(default_factory=dict)
 
     def hash_by_alg(self, alg: str) -> Hash | None:
-        target = alg.replace("-", "").upper()
+        """Komponenten-eigener Hash mit dem gegebenen Algorithmus."""
+        target = _norm_alg(alg)
         for h in self.hashes:
-            if h.alg.replace("-", "").upper() == target:
+            if _norm_alg(h.alg) == target:
+                return h
+        return None
+
+    def deployable_hash_by_alg(self, alg: str) -> Hash | None:
+        """Hash des auslieferbaren Artefakts (distribution externalReference)."""
+        target = _norm_alg(alg)
+        for h in self.distribution_hashes:
+            if _norm_alg(h.alg) == target:
                 return h
         return None
 

@@ -57,9 +57,10 @@ def _extract_filename(raw_component: dict, properties: dict[str, str]) -> str | 
     """Ermittelt den Dateinamen des Artefakts.
 
     CycloneDX hat kein Standard-Feld ``filename`` auf Komponentenebene; die
-    BSI-TR-03183-2-Property-Taxonomie transportiert ihn als Property. Wir
-    akzeptieren ein direktes ``filename``-Feld oder eine Property, deren Name
-    ``filename`` ist oder auf ``:filename`` endet (z. B. ``bsi:filename``).
+    BSI-TR-03183-2-Property-Taxonomie transportiert ihn als Property
+    ``bsi:component:filename`` (siehe §8.2, Table 9). Wir akzeptieren die
+    kanonische Property, ein direktes ``filename``-Feld oder eine Property,
+    deren Name ``filename`` ist bzw. auf ``:filename`` endet.
     """
     direct = raw_component.get("filename")
     if direct:
@@ -68,6 +69,19 @@ def _extract_filename(raw_component: dict, properties: dict[str, str]) -> str | 
         if (key == "filename" or key.endswith(":filename")) and value:
             return value
     return None
+
+
+def _extract_distribution_hashes(raw_component: dict) -> list[Hash]:
+    """Hashes aus ``externalReferences[type="distribution"]``.
+
+    TR-03183-2 verortet den Hash des *auslieferbaren* Artefakts hier
+    (§8.2, Table 9), nicht in den komponenten-eigenen ``hashes``.
+    """
+    hashes: list[Hash] = []
+    for ref in raw_component.get("externalReferences", []) or []:
+        if ref.get("type") == "distribution":
+            hashes.extend(_parse_hashes(ref.get("hashes")))
+    return hashes
 
 
 def _parse_component(raw: dict) -> Component:
@@ -80,6 +94,7 @@ def _parse_component(raw: dict) -> Component:
         purl=raw.get("purl"),
         filename=_extract_filename(raw, properties),
         hashes=_parse_hashes(raw.get("hashes")),
+        distribution_hashes=_extract_distribution_hashes(raw),
         licenses=_parse_licenses(raw.get("licenses")),
         properties=properties,
     )

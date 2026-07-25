@@ -15,15 +15,23 @@ aus **BSI TR-03183-2**. `sbom-guard` erzeugt keine neuen SBOMs, sondern
 
 ## Status
 
-v0.1 (Alpha). Aktuell implementiert: `sbom-guard check` für **CycloneDX**-JSON
-mit vier Regeln aus TR-03183-2:
+v0.1 (Alpha). Aktuell implementiert: `sbom-guard check` für **CycloneDX**-JSON.
+Die Regeln sind gegen die Primärquelle (BSI TR-03183-2 v2.1.0, PDF von
+bsi.bund.de) verifiziert — die vollständige Feld-Abdeckung steht in
+[`docs/tr-03183-2-mapping.md`](docs/tr-03183-2-mapping.md).
 
-| Regel-ID          | Anforderung                                         |
-|-------------------|-----------------------------------------------------|
-| `TR-SPEC-VERSION` | Formatversion aktuell (CycloneDX ≥ 1.6 / SPDX ≥ 3.0.1) |
-| `TR-HASH-512`     | SHA-512-Hash der Komponente vorhanden               |
-| `TR-LIC-SPDX`     | Lizenz als SPDX-Identifier statt Freitext           |
-| `TR-FILENAME`     | Dateiname des Deployment-Artefakts vorhanden        |
+| Regel-ID          | Anforderung                                            | TR-Abschnitt |
+|-------------------|--------------------------------------------------------|--------------|
+| `TR-SPEC-VERSION` | Formatversion aktuell (CycloneDX ≥ 1.6 / SPDX ≥ 3.0.1) | §4           |
+| `TR-HASH-512`     | SHA-512-Hash des auslieferbaren Artefakts vorhanden    | §5.2.2       |
+| `TR-LIC-SPDX`     | Lizenz als SPDX-Identifier statt Freitext              | §5.2.2 / §6.1 |
+| `TR-FILENAME`     | Dateiname je Komponente vorhanden                      | §5.2.2       |
+
+**Ehrliche Abdeckung:** 3 der 12 Required-Datenfelder (Filename, Distribution
+licences, SHA-512-Hash) plus die geforderte Formatversion (§4). Die übrigen
+Required-Felder (Creator, Timestamp, Component creator/name/version,
+Dependencies, executable/archive/structured property) sind als `todo` im
+Mapping dokumentiert.
 
 Die Befehle `enrich`, `gen` und `archive` sind Teil des Scopes, aber noch
 nicht implementiert.
@@ -53,7 +61,7 @@ bei Eingabe-/Formatfehlern.
 
 ```
 $ sbom-guard check tests/fixtures/broken.cdx.json
-NICHT BESTANDEN  (14 Fehler, 0 Warnung(en))
+NICHT BESTANDEN  (19 Fehler, 0 Warnung(en))
 ```
 
 ## Entwicklung

@@ -3,7 +3,8 @@ from __future__ import annotations
 from sbom_guard.checker import run_checks
 from sbom_guard.formats import parse_file
 from sbom_guard.model import Bom, Component, Hash, License
-from sbom_guard.rules import Severity, get_rules
+from sbom_guard.rules import all_rules, get_rules
+from sbom_guard.rules.base import Severity
 
 SPEC = "2.1.0"
 
@@ -15,6 +16,17 @@ def _rule_ids(findings):
 def test_rules_registered_for_spec():
     ids = {r.id for r in get_rules(SPEC)}
     assert ids == {"TR-SPEC-VERSION", "TR-HASH-512", "TR-LIC-SPDX", "TR-FILENAME"}
+
+
+def test_every_rule_carries_traceable_metadata():
+    # Wartbarkeit: keine Regel ohne id, Norm-Referenz und Spec-Version.
+    # Die section MUSS auf die TR-03183-2 zeigen (Single Source of Truth:
+    # docs/tr-03183-2-mapping.md).
+    for rule in all_rules():
+        assert rule.id, "Regel ohne id"
+        assert rule.title, f"{rule.id}: kein title"
+        assert rule.section.startswith("TR-03183-2"), f"{rule.id}: ungueltige section"
+        assert rule.spec_versions, f"{rule.id}: keine spec_versions"
 
 
 def test_conformant_has_no_findings(conformant_path):
@@ -37,16 +49,29 @@ def test_broken_triggers_all_rules(broken_path):
     assert all(f.severity is Severity.ERROR for f in result.findings)
 
 
-def test_hash_rule_reports_missing_sha512():
+def test_hash_rule_requires_deployable_sha512():
+    # Nur ein komponenten-eigener Hash -> reicht NICHT (§8.2: distribution-Ref).
     bom = Bom(
         spec="CycloneDX",
         spec_version="1.6",
-        components=[Component(name="lib", version="1", hashes=[Hash(alg="SHA-256", value="x")])],
+        components=[Component(name="lib", version="1", hashes=[Hash(alg="SHA-512", value="x")])],
     )
     result = run_checks(bom, SPEC)
     hash_findings = [f for f in result.findings if f.rule_id == "TR-HASH-512"]
     assert len(hash_findings) == 1
-    assert hash_findings[0].path == "components[0].hashes"
+    assert "distribution" in hash_findings[0].path
+
+
+def test_hash_rule_accepts_distribution_sha512():
+    bom = Bom(
+        spec="CycloneDX",
+        spec_version="1.6",
+        components=[
+            Component(name="lib", version="1", distribution_hashes=[Hash(alg="SHA-512", value="x")])
+        ],
+    )
+    findings = [f for f in run_checks(bom, SPEC).findings if f.rule_id == "TR-HASH-512"]
+    assert findings == []
 
 
 def test_license_rule_flags_freetext_name():
@@ -67,16 +92,21 @@ def test_license_rule_reports_missing_license():
     assert len(findings) == 1
 
 
-def test_filename_rule_only_targets_primary():
-    # Dependency ohne Filename darf die Filename-Regel nicht ausloesen.
+def test_filename_rule_targets_every_component():
+    # Filename ist je Komponente required (§5.2.2) -> Dependency ohne
+    # Filename loest die Regel aus, das primaere Artefakt mit Filename nicht.
     bom = Bom(
         spec="CycloneDX",
         spec_version="1.6",
-        primary_component=Component(name="app", version="1", filename="app.tar.gz"),
-        components=[Component(name="dep", version="1")],
+        primary_component=Component(name="app", version="1", filename="app.whl"),
+        components=[
+            Component(name="dep-ok", version="1", filename="dep_ok.whl"),
+            Component(name="dep-missing", version="1"),
+        ],
     )
     findings = [f for f in run_checks(bom, SPEC).findings if f.rule_id == "TR-FILENAME"]
-    assert findings == []
+    assert len(findings) == 1
+    assert findings[0].component == "dep-missing"
 
 
 def _spec_findings(bom):

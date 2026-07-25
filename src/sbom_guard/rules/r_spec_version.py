@@ -48,7 +48,7 @@ def _version_tuple(raw: str) -> tuple[int, ...]:
 @register
 class SpecVersionRule(Rule):
     id = "TR-SPEC-VERSION"
-    section = "TR-03183-2 v2.1.0, 5.1 (SBOM-Formatversion)"
+    section = "TR-03183-2 v2.1.0, §4 (SBOM formats)"
     title = "SBOM-Formatversion aktuell (CycloneDX >= 1.6 / SPDX >= 3.0.1)"
     severity = Severity.ERROR
     spec_versions = frozenset({"2.1.0"})
