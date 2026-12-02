@@ -32,6 +32,16 @@ def test_check_json_format(broken_path):
         "TR-HASH-512",
         "TR-LIC-SPDX",
         "TR-FILENAME",
+        "TR-SBOM-CREATOR",
+        "TR-SBOM-TIMESTAMP",
+        "TR-COMP-CREATOR",
+        "TR-COMP-NAME",
+        "TR-COMP-VERSION",
+        "TR-DEPENDENCIES",
+        "TR-DEP-COMPLETENESS",
+        "TR-PROP-EXECUTABLE",
+        "TR-PROP-ARCHIVE",
+        "TR-PROP-STRUCTURED",
     }
 
 
@@ -50,3 +60,33 @@ def test_disclaimer_in_help():
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
     assert "TR-03183-2" in result.stdout
+
+
+def test_enge_kodierung_wird_auf_utf8_umgestellt():
+    import io
+
+    from sbom_guard.cli import ausgabe_absichern
+
+    eng = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
+    weit = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+    ausgabe_absichern(eng, weit)
+    assert eng.encoding == "utf-8"
+    eng.write("§ 5.2.2 …")
+    eng.flush()
+    assert weit.encoding == "utf-8"
+
+
+def test_check_auf_enger_konsole_meldet_den_befund(broken_path):
+    import os
+    import subprocess
+    import sys
+
+    umgebung = {**os.environ, "PYTHONIOENCODING": "ascii"}
+    lauf = subprocess.run(
+        [sys.executable, "-m", "sbom_guard.cli", "check", str(broken_path)],
+        capture_output=True,
+        env=umgebung,
+        check=False,
+    )
+    assert lauf.returncode == 1, lauf.stderr.decode("utf-8", "replace")
+    assert b"UnicodeEncodeError" not in lauf.stderr

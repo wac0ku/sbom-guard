@@ -6,8 +6,10 @@ archiviert sie gegen die Feldanforderungen aus BSI TR-03183-2 v2.1.0.
 
 from __future__ import annotations
 
+import sys
 from enum import StrEnum
 from pathlib import Path
+from typing import TextIO
 
 import typer
 from rich.console import Console
@@ -27,6 +29,28 @@ app = typer.Typer(
     add_completion=False,
 )
 
+
+# Zeichen, die der Report schreibt und die enge Kodierungen (alte Windows-Konsole,
+# PYTHONIOENCODING=ascii) nicht kennen: Abschnittszeichen und Auslassungspunkte.
+_REPORT_ZEICHEN = "§…"
+
+
+def ausgabe_absichern(*streams: TextIO) -> None:
+    """Stellt Ströme, die den Report nicht kodieren können, auf UTF-8 mit Ersatzzeichen um.
+
+    Sonst bricht ``check`` auf einer engen Konsole mit einem Kodierungsfehler ab,
+    statt seinen Befund zu melden; der Exit-Code muss für CI verlässlich bleiben.
+    """
+    for stream in streams:
+        try:
+            _REPORT_ZEICHEN.encode(stream.encoding or "ascii")
+        except (UnicodeEncodeError, LookupError):
+            reconfigure = getattr(stream, "reconfigure", None)
+            if reconfigure is not None:
+                reconfigure(encoding="utf-8", errors="replace")
+
+
+ausgabe_absichern(sys.stdout, sys.stderr)
 console = Console()
 err_console = Console(stderr=True)
 

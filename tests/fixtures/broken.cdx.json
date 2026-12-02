@@ -4,7 +4,6 @@
   "serialNumber": "urn:uuid:9f8b7c6d-0000-4a11-9c22-broken00000001",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-25T10:00:00Z",
     "tools": [
       {
         "vendor": "example",
@@ -118,7 +117,6 @@
       "type": "library",
       "bom-ref": "pkg:pypi/idna@3.7",
       "name": "idna",
-      "version": "3.7",
       "purl": "pkg:pypi/idna@3.7",
       "hashes": [
         {
@@ -133,6 +131,10 @@
           }
         }
       ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "unbenannt-1"
     }
   ]
 }
