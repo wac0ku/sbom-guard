@@ -32,6 +32,32 @@ class License(BaseModel):
         return bool(self.spdx_id)
 
 
+class Manufacturer(BaseModel):
+    """Ersteller-Angabe (CycloneDX ``manufacturer``, TR-03183-2 §8.2).
+
+    ``emails`` stammen aus ``contact[].email``, ``urls`` aus ``url``. Die
+    Felder sind roh uebernommen; die Pruefung auf E-Mail-/URL-Form liegt in
+    den Regeln.
+    """
+
+    emails: list[str] = Field(default_factory=list)
+    urls: list[str] = Field(default_factory=list)
+
+
+class Composition(BaseModel):
+    """Ein Eintrag aus ``compositions[]`` (Vollstaendigkeitsangabe).
+
+    ``ref`` wird nur uebernommen, wenn das Feld im Dokument steht: der
+    TR-Wortlaut (§8.2, Table 9) nennt ``ref``, das CycloneDX-1.6-Schema kennt
+    es nicht (siehe docs/tr-03183-2-mapping.md).
+    """
+
+    aggregate: str | None = None
+    ref: str | None = None
+    assemblies: list[str] = Field(default_factory=list)
+    dependencies: list[str] = Field(default_factory=list)
+
+
 def _norm_alg(alg: str) -> str:
     return alg.replace("-", "").upper()
 
@@ -56,6 +82,11 @@ class Component(BaseModel):
     distribution_hashes: list[Hash] = Field(default_factory=list)
     licenses: list[License] = Field(default_factory=list)
     properties: dict[str, str] = Field(default_factory=dict)
+    # Alle Werte je Property-Name in Dokumentreihenfolge. ``properties`` haelt
+    # nur den letzten Wert; die BSI-Taxonomie verlangt "genau einmal je
+    # Komponente", dafuer braucht es alle Vorkommen.
+    property_values: dict[str, list[str]] = Field(default_factory=dict)
+    manufacturer: Manufacturer | None = None
 
     def hash_by_alg(self, alg: str) -> Hash | None:
         """Komponenten-eigener Hash mit dem gegebenen Algorithmus."""
@@ -79,5 +110,13 @@ class Bom(BaseModel):
 
     spec: str
     spec_version: str
+    timestamp: str | None = None
+    manufacturer: Manufacturer | None = None
     primary_component: Component | None = None
     components: list[Component] = Field(default_factory=list)
+    # Abhaengigkeitsgraph: bom-ref -> dependsOn. ``None``, wenn das Dokument
+    # kein ``dependencies``-Array enthaelt.
+    dependencies: dict[str, list[str]] | None = None
+    compositions: list[Composition] = Field(default_factory=list)
+    # Alle bom-refs des Dokuments, auch die verschachtelter Komponenten.
+    all_refs: set[str] = Field(default_factory=set)

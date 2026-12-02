@@ -15,7 +15,22 @@ def _rule_ids(findings):
 
 def test_rules_registered_for_spec():
     ids = {r.id for r in get_rules(SPEC)}
-    assert ids == {"TR-SPEC-VERSION", "TR-HASH-512", "TR-LIC-SPDX", "TR-FILENAME"}
+    assert ids == {
+        "TR-SPEC-VERSION",
+        "TR-HASH-512",
+        "TR-LIC-SPDX",
+        "TR-FILENAME",
+        "TR-SBOM-CREATOR",
+        "TR-SBOM-TIMESTAMP",
+        "TR-COMP-CREATOR",
+        "TR-COMP-NAME",
+        "TR-COMP-VERSION",
+        "TR-DEPENDENCIES",
+        "TR-DEP-COMPLETENESS",
+        "TR-PROP-EXECUTABLE",
+        "TR-PROP-ARCHIVE",
+        "TR-PROP-STRUCTURED",
+    }
 
 
 def test_every_rule_carries_traceable_metadata():
@@ -44,6 +59,16 @@ def test_broken_triggers_all_rules(broken_path):
         "TR-HASH-512",
         "TR-LIC-SPDX",
         "TR-FILENAME",
+        "TR-SBOM-CREATOR",
+        "TR-SBOM-TIMESTAMP",
+        "TR-COMP-CREATOR",
+        "TR-COMP-NAME",
+        "TR-COMP-VERSION",
+        "TR-DEPENDENCIES",
+        "TR-DEP-COMPLETENESS",
+        "TR-PROP-EXECUTABLE",
+        "TR-PROP-ARCHIVE",
+        "TR-PROP-STRUCTURED",
     }
     assert not result.passed
     assert all(f.severity is Severity.ERROR for f in result.findings)

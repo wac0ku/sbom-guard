@@ -57,6 +57,22 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
+      ],
+      "manufacturer": {
+        "name": "Example GmbH",
+        "contact": [
+          {
+            "email": "dev@example.org"
+          }
+        ]
+      }
+    },
+    "manufacturer": {
+      "name": "Example GmbH",
+      "contact": [
+        {
+          "email": "sbom@example.org"
+        }
       ]
     }
   },
@@ -104,7 +120,13 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
-      ]
+      ],
+      "manufacturer": {
+        "name": "requests project",
+        "url": [
+          "https://pypi.org/project/requests/"
+        ]
+      }
     },
     {
       "type": "library",
@@ -149,7 +171,13 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
-      ]
+      ],
+      "manufacturer": {
+        "name": "urllib3 project",
+        "url": [
+          "https://pypi.org/project/urllib3/"
+        ]
+      }
     },
     {
       "type": "library",
@@ -194,7 +222,13 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
-      ]
+      ],
+      "manufacturer": {
+        "name": "certifi project",
+        "url": [
+          "https://pypi.org/project/certifi/"
+        ]
+      }
     },
     {
       "type": "library",
@@ -239,7 +273,13 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
-      ]
+      ],
+      "manufacturer": {
+        "name": "charset-normalizer project",
+        "url": [
+          "https://pypi.org/project/charset-normalizer/"
+        ]
+      }
     },
     {
       "type": "library",
@@ -284,6 +324,57 @@
           "name": "bsi:component:structured",
           "value": "structured"
         }
+      ],
+      "manufacturer": {
+        "name": "idna project",
+        "url": [
+          "https://pypi.org/project/idna/"
+        ]
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/my-python-service@1.4.0",
+      "dependsOn": [
+        "pkg:pypi/requests@2.32.3",
+        "pkg:pypi/urllib3@2.2.2",
+        "pkg:pypi/certifi@2024.7.4",
+        "pkg:pypi/charset-normalizer@3.3.2",
+        "pkg:pypi/idna@3.7"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/requests@2.32.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/certifi@2024.7.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.7",
+      "dependsOn": []
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "complete",
+      "dependencies": [
+        "pkg:pypi/my-python-service@1.4.0",
+        "pkg:pypi/requests@2.32.3",
+        "pkg:pypi/urllib3@2.2.2",
+        "pkg:pypi/certifi@2024.7.4",
+        "pkg:pypi/charset-normalizer@3.3.2",
+        "pkg:pypi/idna@3.7"
       ]
     }
   ]

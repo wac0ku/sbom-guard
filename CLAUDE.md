@@ -60,6 +60,12 @@ src/sbom_guard/
     r_hash.py         # SHA-512 vorhanden          (TR-HASH-512)
     r_license.py      # SPDX-Identifier statt Freitext (TR-LIC-SPDX)
     r_filename.py     # Filename des Artefakts      (TR-FILENAME)
+    r_sbom_creator.py # Ersteller des SBOMs         (TR-SBOM-CREATOR)
+    r_timestamp.py    # Zeitstempel                 (TR-SBOM-TIMESTAMP)
+    r_comp_creator.py # Ersteller je Komponente     (TR-COMP-CREATOR)
+    r_name.py / r_version.py          # Name, Version (TR-COMP-NAME, TR-COMP-VERSION)
+    r_dependencies.py / r_dep_completeness.py  # Graph + Vollstaendigkeit
+    r_bsi_property.py # executable/archive/structured (TR-PROP-*)
   checker.py      # führt Regeln der Spec-Version aus -> CheckResult
   report/         # text.py (rich), json_report.py
   enrich/         # (geplant) Ergänzungslogik mit Audit-Trail
@@ -93,6 +99,9 @@ of Record): Historie, Alerting, Nachweis-Aufbewahrung, Team-Zugang. **Nicht**
 
 ## Aktueller Stand
 
+**Stand v0.2.0:** 14 Regeln, alle 12 Required-Datenfelder (siehe unten), englische README
+(`README.de.md` deutsch), Release-Workflow mit Trusted Publishing auf PyPI.
+
 Umgesetzt (v0.1 + v0.2 Phase 0): Repo-Skelett (uv, ruff, pytest, GitHub
 Actions), internes Modell + CycloneDX-Parser, die vier Regeln oben,
 `sbom-guard check` mit Exit-Code und Text-/JSON-Report, Fixtures (konform/defekt).
@@ -104,7 +113,9 @@ TR-03183-2 v2.1.0, PDF) verifiziert. `docs/tr-03183-2-mapping.md` ist die
 - `TR-HASH-512` prüft `externalReferences[type="distribution"].hashes` (§8.2),
   nicht die komponenten-eigenen `hashes`.
 - Alle vier `section`-Referenzen auf die korrekten Abschnitte gesetzt (§4/§5.2.2/§6.1).
-- Ehrliche Abdeckung: **3 von 12 Required-Datenfeldern** + Formatversion (§4).
+- Ehrliche Abdeckung (Stand feat/pflichtfelder): **12 von 12 Required-Datenfeldern**
+  (Vorhandensein und Wohlgeformtheit am TR-Feldpfad) + Formatversion (§4); offene
+  TR-Stellen sind Warnungen, siehe `docs/tr-03183-2-mapping.md`.
 
 `enrich`/`gen`/`archive` und SARIF sind als CLI-Stubs vorhanden (Exit-Code 2)
 und noch nicht implementiert. **Erst grün, dann weitere Regeln.**
